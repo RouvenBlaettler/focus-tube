@@ -91,6 +91,17 @@ html.ft-hide-comments ytd-comments#comments {
   color: #f1f1f4;
   font-size: 15px;
 }
+#ft-card .ft-label {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#ft-card .ft-alt + .ft-alt {
+  margin-top: 8px;
+}
+#ft-card .ft-prev b {
+  color: #3ddc84;
+}
 #ft-card .ft-hint {
   margin: 14px 0 0;
   font-size: 13px;

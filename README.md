@@ -6,9 +6,9 @@ Chrome-Extension gegen YouTube-Ablenkung beim Lernen. YouTube bleibt nutzbar fü
 
 - **Frage bei jedem Video:** "Ist das fürs Studium?" Das Video pausiert, bis du antwortest.
   - **Ja:** Du schreibst kurz auf, was du lernst (z. B. "Rekursion"). Das Video bleibt in diesem Tab freigegeben.
-  - **Nein:** "Zurück zum Lernen" oder nach 10 Sekunden Wartezeit eine 5-Minuten-Pause. Danach kommt die Frage wieder.
+  - **Nein:** "Zurück zum Lernen", oder du nennst **2 Alternativen**, die du statt YouTube machen könntest. Erst dann und nach 10 Sekunden Wartezeit gibt es eine 5-Minuten-Pause. Danach kommt die Frage wieder, zusammen mit deinen Alternativen von vorhin.
 - **Ablenkungen ausblenden:** Startseiten-Feed, Empfehlungen in der Seitenleiste, Endscreen, Shorts und optional Kommentare
-- **Statistik im Popup:** wie viele Lern-Videos, Freizeit-Videos und widerstandene Impulse heute, plus eine Liste deiner Lern-Themen
+- **Statistik im Popup:** wie viele Lern-Videos, Freizeit-Videos und widerstandene Impulse heute, plus deine Lern-Themen und die Alternativen, die du eingetragen hast
 
 ## Installation (Entwicklermodus)
 

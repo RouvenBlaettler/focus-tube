@@ -37,4 +37,12 @@ chrome.storage.local.get(["stats", "log"], ({ stats = {}, log = [] }) => {
     ul.appendChild(li);
   });
   if (!ul.children.length) ul.innerHTML = "<li><small>Noch nichts heute.</small></li>";
+
+  const altUl = document.getElementById("alts");
+  log.filter((e) => e.type === "fun" && e.alternatives).slice(0, 5).forEach((e) => {
+    const li = document.createElement("li");
+    li.textContent = e.alternatives.join(" · ");
+    altUl.appendChild(li);
+  });
+  if (!altUl.children.length) altUl.innerHTML = "<li><small>Noch keine Einträge.</small></li>";
 });

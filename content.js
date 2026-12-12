@@ -16,6 +16,7 @@
   let currentId = null;
   let overlayOpen = false;
   let breakTimer = null;
+  let lastAlternatives = []; // werden beim nächsten Mal wieder angezeigt
 
   // ---------- Hilfsfunktionen ----------
   const videoIdFromUrl = () => {
@@ -130,23 +131,50 @@
     };
   }
 
-  // Nein → zurück zum Lernen, oder nach Wartezeit eine kurze Pause erlauben
+  // Nein → zurück zum Lernen, oder: 2 Alternativen nennen + Wartezeit, dann kurze Pause
   function stepFun(step, id) {
     let left = settings.waitSeconds;
+    const prev = lastAlternatives.length
+      ? `<p class="ft-hint ft-prev">Letztes Mal wolltest du stattdessen: <b></b></p>`
+      : "";
     step.innerHTML = `
       <div class="ft-row"><button class="ft-back">Zurück zum Lernen 💪</button></div>
+      ${prev}
+      <p class="ft-label">Was könntest du stattdessen machen? Nenne 2 Dinge:</p>
+      <input class="ft-alt" placeholder="1. z. B. kurz rausgehen" maxlength="60" />
+      <input class="ft-alt" placeholder="2. z. B. 15 Anki-Karten" maxlength="60" />
       <div class="ft-row"><button class="ft-ghost ft-break" disabled></button></div>
       <p class="ft-hint">Die Wartezeit ist Absicht: Der Impuls ist oft nach ein paar Sekunden weg.</p>`;
+    if (prev) step.querySelector(".ft-prev b").textContent = lastAlternatives.join(" oder ");
+
     const brk = step.querySelector(".ft-break");
-    const label = () =>
-      (brk.textContent = left > 0
-        ? `Trotzdem ${settings.breakMinutes} Min schauen (${left}s)`
-        : `Trotzdem ${settings.breakMinutes} Min schauen`);
-    label();
+    const inputs = [...step.querySelectorAll(".ft-alt")];
+    const alts = () => inputs.map((i) => i.value.trim());
+    // Beide ausgefüllt (mind. 3 Zeichen) und nicht zweimal dasselbe
+    const altsOk = () => {
+      const [a, b] = alts();
+      return a.length >= 3 && b.length >= 3 && a.toLowerCase() !== b.toLowerCase();
+    };
+    const update = () => {
+      if (left > 0) brk.textContent = `Trotzdem ${settings.breakMinutes} Min schauen (${left}s)`;
+      else if (!altsOk()) brk.textContent = "Zuerst 2 Alternativen eintragen";
+      else brk.textContent = `Trotzdem ${settings.breakMinutes} Min schauen`;
+      brk.disabled = left > 0 || !altsOk();
+    };
+    inputs.forEach((i, idx) => {
+      i.oninput = update;
+      i.onkeydown = (e) => {
+        if (e.key !== "Enter") return;
+        if (idx === 0) inputs[1].focus();
+        else if (!brk.disabled) brk.click();
+      };
+    });
+    inputs[0].focus();
+    update();
     const t = setInterval(() => {
       left -= 1;
-      label();
-      if (left <= 0) { clearInterval(t); brk.disabled = false; }
+      update();
+      if (left <= 0) clearInterval(t);
     }, 1000);
 
     step.querySelector(".ft-back").onclick = () => {
@@ -157,9 +185,12 @@
       else location.href = "https://www.youtube.com/";
     };
     brk.onclick = () => {
+      if (brk.disabled) return;
+      clearInterval(t);
       const until = Date.now() + settings.breakMinutes * 60_000;
       approved.set(id, until);
-      logEvent("fun");
+      lastAlternatives = alts();
+      logEvent("fun", { alternatives: lastAlternatives });
       closeOverlay();
       document.querySelector("video")?.play();
       clearTimeout(breakTimer);
