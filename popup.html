@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { width: 300px; margin: 0; padding: 16px; font: 14px Roboto, Arial, sans-serif; background: #16161d; color: #f1f1f4; }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #9a9aa8; margin: 18px 0 8px; }
+    label { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+    input[type=number] { width: 56px; background: #0f0f14; color: #f1f1f4; border: 1px solid #33333f; border-radius: 6px; padding: 4px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat { background: #22222c; border-radius: 10px; padding: 10px 4px; }
+    .stat b { display: block; font-size: 22px; }
+    .stat span { font-size: 11px; color: #9a9aa8; }
+    ul { list-style: none; padding: 0; margin: 0; max-height: 150px; overflow: auto; }
+    li { padding: 6px 0; border-bottom: 1px solid #26262f; font-size: 12px; }
+    li small { color: #9a9aa8; }
+  </style>
+</head>
+<body>
+  <h1>🎓 FocusTube</h1>
+  <label>Fokus-Modus <input type="checkbox" id="enabled" /></label>
+
+  <h2>Heute</h2>
+  <div class="stats">
+    <div class="stat"><b id="s-study">0</b><span>Lernen</span></div>
+    <div class="stat"><b id="s-fun">0</b><span>Freizeit</span></div>
+    <div class="stat"><b id="s-back">0</b><span>Widerstanden 💪</span></div>
+  </div>
+
+  <h2>Ausblenden</h2>
+  <label>Startseiten-Feed <input type="checkbox" id="hideHome" /></label>
+  <label>Empfehlungen &amp; Endscreen <input type="checkbox" id="hideRecs" /></label>
+  <label>Shorts <input type="checkbox" id="hideShorts" /></label>
+  <label>Kommentare <input type="checkbox" id="hideComments" /></label>
+
+  <h2>Pause</h2>
+  <label>Freizeit-Pause (Min) <input type="number" id="breakMinutes" min="1" max="60" /></label>
+  <label>Wartezeit vor Pause (s) <input type="number" id="waitSeconds" min="0" max="120" /></label>
+
+  <h2>Letzte Lern-Videos</h2>
+  <ul id="log"></ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>

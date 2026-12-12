@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "FocusTube – Lernen statt Rabbit Hole",
+  "version": "1.0.0",
+  "description": "Fragt bei jedem YouTube-Video, ob es fürs Studium ist, und blendet Ablenkungen wie Shorts und Empfehlungen aus.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FocusTube"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

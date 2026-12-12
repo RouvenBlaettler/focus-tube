@@ -1,0 +1,98 @@
+/* ---------- Ablenkungen ausblenden (per Klasse auf <html> steuerbar) ---------- */
+html.ft-hide-home ytd-browse[page-subtype="home"] #contents,
+html.ft-hide-home ytd-browse[page-subtype="home"] #chips-wrapper {
+  display: none !important;
+}
+html.ft-hide-recs #secondary #related,
+html.ft-hide-recs .ytp-endscreen-content,
+html.ft-hide-recs .ytp-ce-element {
+  display: none !important;
+}
+html.ft-hide-shorts ytd-reel-shelf-renderer,
+html.ft-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.ft-hide-shorts a[title="Shorts"],
+html.ft-hide-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.ft-hide-shorts ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
+  display: none !important;
+}
+html.ft-hide-comments ytd-comments#comments {
+  display: none !important;
+}
+
+/* Hinweis auf der leeren Startseite */
+#ft-home-note {
+  max-width: 520px;
+  margin: 80px auto;
+  text-align: center;
+  font: 500 18px/1.5 Roboto, Arial, sans-serif;
+  color: var(--yt-spec-text-secondary, #aaa);
+}
+
+/* ---------- Overlay ---------- */
+#ft-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 15, 0.82);
+  backdrop-filter: blur(10px);
+  font-family: Roboto, Arial, sans-serif;
+}
+#ft-card {
+  width: min(460px, 92vw);
+  padding: 28px;
+  border-radius: 18px;
+  background: #16161d;
+  color: #f1f1f4;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+#ft-card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+#ft-card .ft-title {
+  margin: 0 0 20px;
+  color: #9a9aa8;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#ft-card .ft-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+#ft-card button {
+  flex: 1;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  font: 600 15px Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+#ft-card button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+#ft-card .ft-yes { background: #3ddc84; color: #08210f; }
+#ft-card .ft-no { background: #2a2a35; color: #f1f1f4; }
+#ft-card .ft-back { background: #5b8cff; color: #fff; }
+#ft-card .ft-ghost { background: transparent; color: #9a9aa8; border: 1px solid #33333f; }
+#ft-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #33333f;
+  background: #0f0f14;
+  color: #f1f1f4;
+  font-size: 15px;
+}
+#ft-card .ft-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #9a9aa8;
+}
